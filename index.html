@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naveen TSK — Full Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+  <!-- ░░ LOADING SCREEN ░░ -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">NT</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <span class="loader-text">Initializing...</span>
+    </div>
+  </div>
+
+  <!-- ░░ SCROLL PROGRESS ░░ -->
+  <div id="scroll-progress"></div>
+
+  <!-- ░░ CURSOR ░░ -->
+  <div id="cursor"></div>
+  <div id="cursor-follower"></div>
+
+  <!-- ░░ NAVIGATION ░░ -->
+  <nav id="navbar">
+    <div class="nav-logo">NT<span class="accent">.</span></div>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#internship">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="#hero" class="mob-link">Home</a></li>
+      <li><a href="#about" class="mob-link">About</a></li>
+      <li><a href="#skills" class="mob-link">Skills</a></li>
+      <li><a href="#internship" class="mob-link">Experience</a></li>
+      <li><a href="#projects" class="mob-link">Projects</a></li>
+      <li><a href="#certifications" class="mob-link">Certs</a></li>
+      <li><a href="#contact" class="mob-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░ HERO ░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="hero">
+    <!-- Animated grid bg -->
+    <div class="hero-grid"></div>
+    <!-- Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge" data-reveal>
+        <span class="badge-dot"></span>
+        Available for Internship
+      </div>
+      <h1 class="hero-name" data-reveal>
+        <span class="name-line">Naveen</span>
+        <span class="name-line glow-text">TSK</span>
+      </h1>
+      <div class="hero-role" data-reveal>
+        <span class="role-prefix">_</span>
+        <span id="typed-role"></span>
+        <span class="cursor-blink">|</span>
+      </div>
+      <p class="hero-tagline" data-reveal>
+        Building intelligent and scalable digital solutions<br/>with creativity and precision.
+      </p>
+      <div class="hero-actions" data-reveal>
+        <a href="#projects" class="btn-primary">View Projects <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        <a href="#contact" class="btn-ghost">Get In Touch</a>
+      </div>
+      <div class="hero-meta" data-reveal>
+        <div class="meta-item">
+          <span class="meta-num">2nd</span>
+          <span class="meta-label">Year CSc</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-num">1+</span>
+          <span class="meta-label">Internship</span>
+        </div>
+        <div class="meta-divider"></div>
+        <div class="meta-item">
+          <span class="meta-num">5+</span>
+          <span class="meta-label">Projects</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░ ABOUT ░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="about">
+    <div class="container">
+      <div class="section-label" data-reveal>// about_me</div>
+      <div class="about-grid">
+        <div class="about-visual" data-reveal>
+          <div class="avatar-frame">
+            <div class="avatar-placeholder">
+              <span>NT</span>
+            </div>
+            <div class="avatar-ring ring-1"></div>
+            <div class="avatar-ring ring-2"></div>
+            <div class="avatar-glow"></div>
+          </div>
+          <div class="about-socials">
+            <a href="https://github.com/Naveentsk" target="_blank" class="social-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/naveen-tsk-8667843b0" target="_blank" class="social-pill">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.58 0 4.24 2.36 4.24 5.43v6.31zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+              LinkedIn
+            </a>
+          </div>
+        </div>
+        <div class="about-text" data-reveal>
+          <h2 class="section-title">Hello, World<span class="accent">.</span></h2>
+          <p class="about-desc">
+            I am a B.Sc. Computer Science student with a strong passion for web and software development. I enjoy solving problems by exploring different approaches and building efficient, scalable solutions.
+          </p>
+          <p class="about-desc">
+            Currently, I am focusing on strengthening my backend development skills while continuously enhancing my frontend expertise to become a well-rounded full-stack developer.
+          </p>
+          <div class="about-cards">
+            <div class="info-card">
+              <div class="info-icon">🎓</div>
+              <div>
+                <div class="info-title">B.Sc. Computer Science</div>
+                <div class="info-sub">2nd Year Student</div>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">📍</div>
+              <div>
+                <div class="info-title">India</div>
+                <div class="info-sub">Open to Remote</div>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">⚡</div>
+              <div>
+                <div class="info-title">Full Stack Focus</div>
+                <div class="info-sub">Web & Software Dev</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░ SKILLS ░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-label" data-reveal>// skills &amp; technologies</div>
+      <h2 class="section-title centered" data-reveal>My Tech Arsenal<span class="accent">.</span></h2>
+      <div class="skills-grid">
+
+        <div class="skill-category" data-reveal>
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">🖥️</span>
+            <h3>Frontend</h3>
+          </div>
+          <div class="skill-items">
+            <div class="skill-bar-wrap">
+              <div class="skill-bar-label"><span>HTML5</span><span>90%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+            </div>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar-label"><span>CSS3</span><span>85%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar-label"><span>JavaScript</span><span>80%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-category" data-reveal>
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">⚙️</span>
+            <h3>Backend</h3>
+          </div>
+          <div class="skill-items">
+            <div class="skill-bar-wrap">
+              <div class="skill-bar-label"><span>Python / Flask</span><span>55%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="55"></div></div>
+            </div>
+            <div class="skill-bar-wrap">
+              <div class="skill-bar-label"><span>Node.js</span><span>45%</span></div>
+              <div class="skill-bar"><div class="skill-fill" data-width="45"></div></div>
+            </div>
+          </div>
+          <div class="learning-tag">🔥 Currently Learning</div>
+        </div>
+
+        <div class="skill-category" data-reveal>
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">💻</span>
+            <h3>Languages</h3>
+          </div>
+          <div class="lang-chips">
+            <span class="lang-chip">Python</span>
+            <span class="lang-chip">C++</span>
+            <span class="lang-chip">Java</span>
+            <span class="lang-chip">JavaScript</span>
+            <span class="lang-chip">HTML</span>
+            <span class="lang-chip">CSS</span>
+          </div>
+        </div>
+
+        <div class="skill-category" data-reveal>
+          <div class="skill-cat-header">
+            <span class="skill-cat-icon">🛠️</span>
+            <h3>Tools &amp; More</h3>
+          </div>
+          <div class="lang-chips">
+            <span class="lang-chip">Git</span>
+            <span class="lang-chip">GitHub</span>
+            <span class="lang-chip">VS Code</span>
+            <span class="lang-chip">MATLAB</span>
+            <span class="lang-chip">Linux</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░ INTERNSHIP ░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="internship">
+    <div class="container">
+      <div class="section-label" data-reveal>// experience</div>
+      <h2 class="section-title centered" data-reveal>Internship<span class="accent">.</span></h2>
+      <div class="timeline">
+        <div class="timeline-item" data-reveal>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <div class="timeline-company">Prodigy Infotech</div>
+                <div class="timeline-role">Web Developer Intern</div>
+              </div>
+              <div class="timeline-meta">
+                <span class="timeline-duration">1 Month</span>
+                <span class="timeline-badge">Completed</span>
+              </div>
+            </div>
+            <p class="timeline-desc">
+              Worked on developing responsive web applications, improving UI structure, and implementing interactive features using modern web technologies.
+            </p>
+            <div class="timeline-tags">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Responsive Design</span><span>UI/UX</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░ PROJECTS ░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-label" data-reveal>// projects</div>
+      <h2 class="section-title centered" data-reveal>What I've Built<span class="accent">.</span></h2>
+      <div class="projects-grid">
+
+        <div class="project-card" data-reveal>
+          <div class="project-number">01</div>
+          <div class="project-body">
+            <div class="project-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+            <h3 class="project-title">Responsive Portfolio Website</h3>
+            <p class="project-desc">A modern, fully responsive developer portfolio with smooth animations, dark theme, and interactive components built from scratch.</p>
+            <div class="project-links">
+              <a href="https://github.com/Naveentsk" target="_blank" class="proj-link">GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+              <a href="#" class="proj-link">Live Demo <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+            </div>
+          </div>
+          <div class="project-glow"></div>
+        </div>
+
+        <div class="project-card" data-reveal>
+          <div class="project-number">02</div>
+          <div class="project-body">
+            <div class="project-tags"><span>Python</span><span>Flask</span><span>HTML/CSS</span></div>
+            <h3 class="project-title">Flask Web Application</h3>
+            <p class="project-desc">A full-stack web application built with Python Flask, featuring RESTful routes, template rendering, and dynamic content management.</p>
+            <div class="project-links">
+              <a href="https://github.com/Naveentsk" target="_blank" class="proj-link">GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+            </div>
+          </div>
+          <div class="project-glow"></div>
+        </div>
+
+        <div class="project-card" data-reveal>
+          <div class="project-number">03</div>
+          <div class="project-body">
+            <div class="project-tags"><span>JavaScript</span><span>CSS</span><span>API</span></div>
+            <h3 class="project-title">Interactive UI Components</h3>
+            <p class="project-desc">Collection of interactive, reusable UI components including animated cards, modals, and responsive navigation built with vanilla JS.</p>
+            <div class="project-links">
+              <a href="https://github.com/Naveentsk" target="_blank" class="proj-link">GitHub <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg></a>
+            </div>
+          </div>
+          <div class="project-glow"></div>
+        </div>
+
+        <div class="project-card project-card--cta" data-reveal>
+          <div class="project-cta-inner">
+            <div class="cta-plus">+</div>
+            <p>More projects on GitHub</p>
+            <a href="https://github.com/Naveentsk" target="_blank" class="btn-primary">View All</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░ CERTIFICATIONS ░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="certifications">
+    <div class="container">
+      <div class="section-label" data-reveal>// certifications</div>
+      <h2 class="section-title centered" data-reveal>Credentials<span class="accent">.</span></h2>
+      <div class="cert-grid">
+        <div class="cert-card" data-reveal>
+          <div class="cert-icon">🎓</div>
+          <div class="cert-body">
+            <div class="cert-issuer">MathWorks</div>
+            <h3 class="cert-title">MATLAB Onramp</h3>
+            <p class="cert-desc">Foundational certification covering MATLAB programming fundamentals, data analysis, and visualization.</p>
+            <div class="cert-badge">Verified</div>
+          </div>
+        </div>
+        <div class="cert-card" data-reveal>
+          <div class="cert-icon">📡</div>
+          <div class="cert-body">
+            <div class="cert-issuer">MathWorks</div>
+            <h3 class="cert-title">Signal Processing Onramp</h3>
+            <p class="cert-desc">Hands-on introduction to signal processing concepts, filtering, and frequency domain analysis using MATLAB.</p>
+            <div class="cert-badge">Verified</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░ CONTACT ░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-label" data-reveal>// contact</div>
+      <h2 class="section-title centered" data-reveal>Let's Connect<span class="accent">.</span></h2>
+      <p class="contact-sub" data-reveal>Have an opportunity or project? I'd love to hear from you.</p>
+
+      <div class="contact-layout">
+        <div class="contact-info" data-reveal>
+          <div class="contact-item">
+            <div class="c-icon">📧</div>
+            <div>
+              <div class="c-label">Email</div>
+              <a href="mailto:naveentsk633@gmail.com" class="c-value">naveentsk633@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">💼</div>
+            <div>
+              <div class="c-label">LinkedIn</div>
+              <a href="https://www.linkedin.com/in/naveen-tsk-8667843b0" target="_blank" class="c-value">naveen-tsk</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">🐙</div>
+            <div>
+              <div class="c-label">GitHub</div>
+              <a href="https://github.com/Naveentsk" target="_blank" class="c-value">Naveentsk</a>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form" data-reveal onsubmit="handleFormSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="Internship / Project Inquiry" required />
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit">
+            Send Message
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+          <div id="form-success" class="form-success hidden">✅ Message sent! I'll get back to you soon.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░░░░░░░░░░░░░░░░░░░░░░░ FOOTER ░░░░░░░░░░░░░░░░░░░░░░░░ -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="footer-logo">NT<span class="accent">.</span></div>
+        <p>Building intelligent &amp; scalable digital solutions.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Naveentsk" target="_blank" class="footer-social">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.68-.22.68-.48v-1.69c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0112 6.8c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10.01 10.01 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/naveen-tsk-8667843b0" target="_blank" class="footer-social">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.37V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.35-1.85 3.58 0 4.24 2.36 4.24 5.43v6.31zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="mailto:naveentsk633@gmail.com" class="footer-social">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Naveen TSK. Crafted with 💙 &amp; passion.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
